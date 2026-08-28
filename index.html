@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Jitendra T — GenAI Engineer</title>
+<meta name="description" content="Sai Jitendra T — GenAI builder specializing in RAG pipelines, LLM evaluation, and offline model deployment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --surface:#12151D;
+    --surface-2:#181C26;
+    --line:#242938;
+    --text:#E8EAED;
+    --muted:#8B93A1;
+    --amber:#FFB454;
+    --blue:#6EA8FE;
+    --green:#7CE7B8;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--amber);color:#0B0E14;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:var(--mono);font-size:14px;color:var(--amber);letter-spacing:0.02em;}
+  .logo span{color:var(--muted);}
+  .navlinks{display:flex;gap:28px;font-family:var(--mono);font-size:13px;color:var(--muted);}
+  .navlinks a{transition:color 0.2s;}
+  .navlinks a:hover{color:var(--text);}
+  .navlinks a:focus-visible, a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px;}
+
+  /* HERO */
+  header.hero{padding:88px 0 64px;position:relative;}
+  .eyebrow{
+    font-family:var(--mono);font-size:12.5px;color:var(--green);
+    display:flex;align-items:center;gap:8px;margin-bottom:22px;letter-spacing:0.02em;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(124,231,184,0.6);animation:pulse 2.2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(124,231,184,0.5);}
+    70%{box-shadow:0 0 0 8px rgba(124,231,184,0);}
+    100%{box-shadow:0 0 0 0 rgba(124,231,184,0);}
+  }
+  h1.name{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-0.01em;
+    margin-bottom:18px;
+  }
+  h1.name .accent{color:var(--amber);}
+  .role{font-family:var(--mono);font-size:16px;color:var(--muted);margin-bottom:26px;}
+  .role .pipe{color:var(--line);margin:0 6px;}
+  .summary{max-width:620px;color:#C4C9D2;font-size:16px;margin-bottom:34px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
+  .btn{
+    font-family:var(--mono);font-size:13.5px;padding:11px 20px;border-radius:6px;
+    border:1px solid var(--line);transition:all 0.2s;
+  }
+  .btn-primary{background:var(--amber);color:#0B0E14;border-color:var(--amber);font-weight:600;}
+  .btn-primary:hover{background:#ffc576;}
+  .btn-ghost:hover{border-color:var(--muted);background:var(--surface);}
+
+  section{padding:72px 0;border-top:1px solid var(--line);}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;}
+  .sec-num{font-family:var(--mono);font-size:12.5px;color:var(--amber);}
+  h2{font-family:var(--display);font-size:26px;font-weight:600;}
+
+  /* EXPERIENCE */
+  .xp{display:flex;gap:24px;margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--line);}
+  .xp:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .xp-date{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px;min-width:130px;}
+  .xp-body h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:2px;}
+  .xp-org{font-family:var(--mono);font-size:12.5px;color:var(--blue);margin-bottom:12px;}
+  .xp-body ul{list-style:none;}
+  .xp-body li{position:relative;padding-left:18px;margin-bottom:8px;color:#C4C9D2;font-size:14.5px;}
+  .xp-body li::before{content:'▸';position:absolute;left:0;color:var(--amber);font-size:12px;top:2px;}
+
+  /* PROJECTS */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:760px){.projects{grid-template-columns:1fr;}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;
+    transition:border-color 0.2s, transform 0.2s;
+  }
+  .card:hover{border-color:#3A4155;transform:translateY(-2px);}
+  .card h3{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:6px;}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+  .tag{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:4px;}
+  .card ul{list-style:none;}
+  .card li{position:relative;padding-left:16px;margin-bottom:7px;color:#B8BFCA;font-size:13.5px;}
+  .card li::before{content:'—';position:absolute;left:0;color:#3A4155;}
+
+  /* SKILLS - config style */
+  .config{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:26px 28px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;
+  }
+  .config .row{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);}
+  .config .row:last-child{border-bottom:none;}
+  .config .key{color:var(--blue);min-width:150px;flex-shrink:0;}
+  .config .val{color:#C4C9D2;}
+  .config .val .item{color:var(--amber);}
+  .config .val .item::after{content:', ';color:var(--muted);}
+  .config .val .item:last-child::after{content:'';}
+
+  /* EDUCATION */
+  .edu-item{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .edu-item:last-child{border-bottom:none;}
+  .edu-item .school{font-weight:600;font-size:15px;}
+  .edu-item .deg{color:var(--muted);font-size:13.5px;margin-top:2px;}
+  .edu-item .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right;}
+
+  /* CONTACT / FOOTER */
+  footer{padding:80px 0 48px;text-align:center;}
+  footer h2{font-family:var(--display);font-size:30px;margin-bottom:14px;}
+  footer p{color:var(--muted);margin-bottom:32px;}
+  .contact-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;}
+  .foot-note{font-family:var(--mono);font-size:11.5px;color:#565D6D;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">jitendra<span>@genai:~$</span></div>
+    <div class="navlinks">
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> AVAILABLE FOR GENAI / ML ENGINEERING ROLES</div>
+    <h1 class="name">Sai Jitendra T<span class="accent">.</span></h1>
+    <div class="role">GenAI Engineer <span class="pipe">/</span> RAG Systems <span class="pipe">/</span> LLM Evaluation</div>
+    <p class="summary">I build end-to-end AI systems — from production RAG pipelines on AWS Bedrock to fully offline LLM deployments — weighing cost, latency, and privacy trade-offs to guide real deployment decisions. Currently a B.Tech CSE (IoT) student at VIT, Vellore.</p>
+    <div class="cta-row">
+      <a href="mailto:jitendratangutur@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="https://github.com" class="btn btn-ghost" id="gh-link">GitHub ↗</a>
+      <a href="https://linkedin.com" class="btn btn-ghost" id="li-link">LinkedIn ↗</a>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Experience</h2></div>
+
+    <div class="xp">
+      <div class="xp-date">May – Jul 2026</div>
+      <div class="xp-body">
+        <h3>AI Project Intern</h3>
+        <div class="xp-org">Cirruslabs — Bengaluru</div>
+        <ul>
+          <li>Built an end-to-end RAG application using LangChain, AWS Bedrock, and Amazon Titan V2 embeddings.</li>
+          <li>Executed and validated a GenAI proof-of-concept via RAIA evaluation, reaching 80% production-readiness with low hallucination and strong latency.</li>
+          <li>Migrated JWT authentication from local storage to httpOnly cookies, strengthening security against XSS.</li>
+          <li>Configured CORS middleware in FastAPI for secure cross-origin service communication.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp">
+      <div class="xp-date">2024 – 2025</div>
+      <div class="xp-body">
+        <h3>Freelance Performance Marketing Analyst</h3>
+        <div class="xp-org">Independent / Local Businesses</div>
+        <ul>
+          <li>Managed and optimized Facebook and Meta ad campaigns, guided by Google Analytics insights.</li>
+          <li>Ran A/B tests on creatives and audiences, delivering ROI-focused reports to guide client budget decisions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Projects</h2></div>
+    <div class="projects">
+
+      <div class="card">
+        <h3>Ask My Docs</h3>
+        <div class="stack">
+          <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">ChromaDB</span>
+          <span class="tag">Sentence-Transformers</span><span class="tag">Cross-Encoders</span>
+        </div>
+        <ul>
+          <li>Domain-specific RAG system combining BM25 keyword search with dense vector search for improved recall.</li>
+          <li>Cross-encoder reranking to reorder hybrid retrieval results and boost answer relevance.</li>
+          <li>Citation-grounded responses so every answer traces back to a source document.</li>
+          <li>CI-gated evaluation pipeline acting as a lightweight governance checkpoint before deployment.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Local SLM App</h3>
+        <div class="stack">
+          <span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">Small Language Models</span>
+        </div>
+        <ul>
+          <li>Runs small language models fully offline with Ollama, removing cloud dependency for inference.</li>
+          <li>Benchmarked 3 LLMs on identical hardware across latency, throughput, and resource usage.</li>
+          <li>Documented quality-vs-speed trade-offs to inform deployment ROI and vendor selection.</li>
+          <li>Evaluated privacy, latency, and cost constraints of on-device inference.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Skills</h2></div>
+    <div class="config">
+      <div class="row"><div class="key">languages</div><div class="val"><span class="item">Python</span><span class="item">Java</span><span class="item">JavaScript</span><span class="item">C</span></div></div>
+      <div class="row"><div class="key">genai_llm</div><div class="val"><span class="item">LangChain</span><span class="item">LangGraph</span><span class="item">LangSmith</span><span class="item">RAG</span><span class="item">Hybrid Search</span><span class="item">Agentic AI</span><span class="item">LLM Evaluation</span></div></div>
+      <div class="row"><div class="key">ai_ml</div><div class="val"><span class="item">Pandas</span><span class="item">NumPy</span><span class="item">scikit-learn</span><span class="item">Prompt Engineering</span><span class="item">SHAP</span></div></div>
+      <div class="row"><div class="key">governance</div><div class="val"><span class="item">Use-case prioritization</span><span class="item">PoC-to-deployment lifecycle</span><span class="item">Responsible AI</span><span class="item">Cost-benefit analysis</span></div></div>
+      <div class="row"><div class="key">backend</div><div class="val"><span class="item">FastAPI</span><span class="item">REST APIs</span><span class="item">OOD</span><span class="item">Design Patterns</span><span class="item">Docker</span></div></div>
+      <div class="row"><div class="key">core_cs</div><div class="val"><span class="item">DSA</span><span class="item">System Design</span><span class="item">DBMS</span><span class="item">OS</span><span class="item">Computer Networks</span></div></div>
+      <div class="row"><div class="key">data_tools</div><div class="val"><span class="item">MySQL</span><span class="item">ChromaDB</span><span class="item">Git</span><span class="item">VS Code</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Education</h2></div>
+    <div class="edu-item">
+      <div><div class="school">Vellore Institute of Technology, Vellore</div><div class="deg">B.Tech, Computer Science Engineering (IoT)</div></div>
+      <div class="meta">Aug 2023 – Present<br>CGPA 8.45</div>
+    </div>
+    <div class="edu-item">
+      <div><div class="school">Narayana e-Techno School, Ballari</div><div class="deg">Class XII — CBSE</div></div>
+      <div class="meta">2023<br>81.2%</div>
+    </div>
+    <div class="edu-item">
+      <div><div class="school">Pupil Tree School, Ballari</div><div class="deg">Class X — ICSE</div></div>
+      <div class="meta">2021<br>92.5%</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Open to GenAI, ML, and backend engineering roles.</p>
+    <div class="contact-row">
+      <a href="mailto:jitendratangutur@gmail.com" class="btn btn-primary">jitendratangutur@gmail.com</a>
+      <a href="tel:+919731445514" class="btn btn-ghost">+91 9731445514</a>
+    </div>
+    <div class="foot-note">Built by Sai Jitendra T — updated 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
